@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nongki Berry — Tempat Nongkrong Nyaman Tanpa Bikin Dompet Menangis</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            berry: {
+              DEFAULT: '#A83254',
+              dark: '#7B203B',
+              tint: '#F8E5EB',
+            },
+            tealbrand: {
+              DEFAULT: '#2A7268',
+              dark: '#1F574F',
+              light: '#E6F3F1',
+            },
+            goldbrand: {
+              DEFAULT: '#D99B2B',
+              light: '#FFF4DC',
+            },
+            cream: '#FDF8F0',
+            espresso: '#362822',
+            muted: '#6B5E57',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Poppins"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-berry-tint selection:text-berry overflow-x-hidden">
+
+  <!-- ==================== NAVBAR STICKY ==================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#beranda" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-10 h-10 rounded-2xl bg-berry flex items-center justify-center shadow-sm group-hover:bg-berry-dark transition-colors">
+            <!-- SVG Ikon Berry -->
+            <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M16 7C16 7 14 3.5 10.5 4C11.5 6.8 14 8 16 8C18 8 20.5 6.8 21.5 4C18 3.5 16 7 16 7Z" fill="#E6F3F1"/>
+              <path d="M16 9C10.8 9 7 13 7 18.2C7 24 11.8 28.5 16 28.5C20.2 28.5 25 24 25 18.2C25 13 21.2 9 16 9Z" fill="currentColor"/>
+              <circle cx="12.5" cy="15.5" r="1.1" fill="#FFF4DC"/>
+              <circle cx="19.5" cy="15.5" r="1.1" fill="#FFF4DC"/>
+              <circle cx="16" cy="19" r="1.1" fill="#FFF4DC"/>
+              <circle cx="13" cy="22.5" r="1.1" fill="#FFF4DC"/>
+              <circle cx="19" cy="22.5" r="1.1" fill="#FFF4DC"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-espresso block leading-none">Nongki Berry</span>
+            <span class="text-[11px] font-medium text-muted tracking-wide">MVP Minuman &amp; Nongkrong</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-espresso/80">
+          <a href="#menu" class="hover:text-berry transition-colors py-2">Menu</a>
+          <a href="#paket" class="hover:text-berry transition-colors py-2">Paket</a>
+          <a href="#fasilitas" class="hover:text-berry transition-colors py-2">Fasilitas</a>
+          <a href="#loyalty" class="hover:text-berry transition-colors py-2">Loyalty</a>
+          <a href="#cara-pesan" class="hover:text-berry transition-colors py-2">Cara Pesan</a>
+        </nav>
+
+        <!-- Actions: Cart + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="openCartBtn"
+            type="button"
+            class="relative inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-berry text-white font-semibold text-sm shadow-sm hover:bg-berry-dark active:scale-[0.98] transition-all"
+            aria-label="Buka Keranjang Pesanan"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline">Keranjang</span>
+            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold rounded-full bg-goldbrand text-espresso">0</span>
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-espresso/15 text-espresso hover:bg-berry-tint/60 transition-colors"
+            aria-label="Buka Navigasi"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-espresso/10">
+        <nav class="flex flex-col gap-1 text-sm font-semibold">
+          <a href="#menu" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-berry-tint/60 text-espresso">Menu (12 Minuman &amp; 5 Snack)</a>
+          <a href="#paket" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-berry-tint/60 text-espresso">Paket Nongkrong</a>
+          <a href="#fasilitas" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-berry-tint/60 text-espresso">Fasilitas Ruang</a>
+          <a href="#loyalty" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-berry-tint/60 text-espresso">Kartu Poin Loyalty</a>
+          <a href="#cara-pesan" class="mobile-nav-link px-3 py-3 rounded-xl hover:bg-berry-tint/60 text-espresso">Cara Pesan &amp; Lokasi</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="beranda" class="relative pt-8 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20 overflow-hidden">
+    <!-- Subtle decorative circles -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-berry-tint/60 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-72 h-72 rounded-full bg-tealbrand-light/70 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-berry-tint border border-berry/20 text-berry font-semibold text-xs sm:text-sm">
+            <span class="w-2 h-2 rounded-full bg-berry"></span>
+            Prototype MVP • Minuman Kekinian &amp; Spot Nongkrong
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-espresso leading-tight tracking-tight">
+            Tempat Nongkrong Nyaman <span class="text-berry">Tanpa Bikin Dompet Menangis</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+            Minuman kekinian mulai <strong class="text-espresso">Rp10.000</strong> dengan takaran SOP konsisten, dilengkapi Wi-Fi, meja colokan untuk tugas, dan ruang santai untuk pelajar, mahasiswa, dan pekerja muda.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <a
+              href="#menu"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-2xl bg-berry text-white font-bold text-sm sm:text-base shadow-md hover:bg-berry-dark transition-all"
+            >
+              <span>Pilih Menu &amp; Pesan</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <button
+              type="button"
+              id="heroOrderWaBtn"
+              class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-2xl bg-tealbrand text-white font-bold text-sm sm:text-base shadow-md hover:bg-tealbrand-dark transition-all"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+              <span>Order via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual Card: Hero Product -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white rounded-3xl p-6 sm:p-7 border border-espresso/10 shadow-xl">
+            <!-- Top Badges -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldbrand-light text-espresso text-xs font-bold border border-goldbrand/30">
+                ★ HERO PRODUCT
+              </span>
+              <span class="text-xs font-semibold text-tealbrand bg-tealbrand-light px-3 py-1 rounded-full">
+                Cup 16 oz (±480 ml)
+              </span>
+            </div>
+
+            <!-- SVG Illustration of Layered Strawberry Yakult Cup -->
+            <div class="relative flex justify-center items-center py-4 bg-gradient-to-b from-berry-tint/50 to-cream rounded-2xl border border-berry/10 mb-5">
+              <svg class="w-48 h-56 sm:w-52 sm:h-60 drop-shadow-md" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Cup Strawberry Yakult Nongki Berry">
+                <!-- Teal Straw -->
+                <path d="M126 12L140 16L121 96L107 92L126 12Z" fill="#2A7268" stroke="#362822" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Cup Lid / Sealer Rim -->
+                <rect x="44" y="64" width="132" height="16" rx="8" fill="#A83254" stroke="#362822" stroke-width="2.5"/>
+                <!-- Cup Body Outer -->
+                <path d="M54 80H166L152 232C151.3 239 145.4 244 138.4 244H81.6C74.6 244 68.7 239 68 232L54 80Z" fill="#FFFDF9" stroke="#362822" stroke-width="3"/>
+                <!-- Layer 1: Creamy Yakult Top -->
+                <path d="M57 96H163L157 166H63L57 96Z" fill="#FBE9EE"/>
+                <!-- Layer 2: Strawberry Syrup Bottom -->
+                <path d="M63 162C85 152 105 170 128 160C142 154 152 158 157 162L151 230C150.4 236 145.3 241 139.2 241H80.8C74.7 241 69.6 236 69 230L63 162Z" fill="#C93B63"/>
+                <!-- Strawberry Swirl Highlight -->
+                <path d="M66 176C88 168 110 184 134 174C144 170 150 172 154 175" stroke="#F8E5EB" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+                <!-- Ice Cubes -->
+                <rect x="74" y="106" width="24" height="22" rx="5" transform="rotate(-8 74 106)" fill="#FFFFFF" fill-opacity="0.88" stroke="#8FB8B2" stroke-width="1.8"/>
+                <rect x="114" y="102" width="24" height="22" rx="5" transform="rotate(10 114 102)" fill="#FFFFFF" fill-opacity="0.88" stroke="#8FB8B2" stroke-width="1.8"/>
+                <rect x="94" y="128" width="24" height="22" rx="5" transform="rotate(5 94 128)" fill="#FFFFFF" fill-opacity="0.88" stroke="#8FB8B2" stroke-width="1.8"/>
+                <!-- Small Strawberry Garnish -->
+                <circle cx="90" cy="95" r="8" fill="#A83254" stroke="#362822" stroke-width="1.8"/>
+                <path d="M87 86L90 89L93 86" stroke="#2A7268" stroke-width="2" stroke-linecap="round"/>
+                <!-- Brand Cup Sticker -->
+                <circle cx="110" cy="182" r="24" fill="#FDF8F0" stroke="#A83254" stroke-width="2.5"/>
+                <text x="110" y="179" text-anchor="middle" fill="#A83254" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5">NONGKI</text>
+                <text x="110" y="191" text-anchor="middle" fill="#2A7268" font-family="Poppins, sans-serif" font-weight="700" font-size="9.5">BERRY</text>
+              </svg>
+
+              <!-- Floating Price Badge -->
+              <div class="absolute bottom-3 right-3 bg-berry text-white px-4 py-2 rounded-2xl shadow-lg border-2 border-white">
+                <span class="block text-[10px] uppercase tracking-wider opacity-90">Harga MVP</span>
+                <span class="font-display font-extrabold text-lg leading-none">Rp15.000</span>
+              </div>
+            </div>
+
+            <!-- Hero Product Info -->
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display font-bold text-xl text-espresso">Strawberry Yakult</h2>
+                <p class="text-xs sm:text-sm text-muted mt-0.5">Sirup stroberi 30 ml, Yakult 1 botol, air dingin &amp; es batu sesuai SOP.</p>
+              </div>
+              <button
+                type="button"
+                onclick="addToCart('sig-1')"
+                class="shrink-0 min-h-[44px] px-4 py-2 rounded-xl bg-berry-tint text-berry font-bold text-sm hover:bg-berry hover:text-white transition-colors"
+              >
+                + Pesan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strip 4 Keunggulan Singkat -->
+      <div class="mt-10 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-espresso/10 flex items-center gap-3 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-berry-tint text-berry flex items-center justify-center shrink-0 font-bold text-sm">Rp</div>
+          <div>
+            <p class="font-bold text-sm text-espresso">Mulai Rp10.000</p>
+            <p class="text-xs text-muted">Ramah uang saku</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-espresso/10 flex items-center gap-3 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-tealbrand-light text-tealbrand flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-espresso">SOP Takaran Tertulis</p>
+            <p class="text-xs text-muted">Rasa konsisten tiap cup</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-espresso/10 flex items-center gap-3 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-goldbrand-light text-goldbrand flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-espresso">Wi-Fi &amp; Colokan</p>
+            <p class="text-xs text-muted">Nyaman buat nugas</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-espresso/10 flex items-center gap-3 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-berry-tint text-berry flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-espresso">10 Poin = 1 Gratis</p>
+            <p class="text-xs text-muted">Kartu loyalitas simpel</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KATALOG MENU INTERAKTIF ==================== -->
+  <section id="menu" class="py-14 sm:py-16 bg-white border-y border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-tealbrand">Katalog MVP</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-espresso mt-1">12 Minuman &amp; 5 Snack Pendamping</h2>
+          <p class="text-sm text-muted mt-1">Pilih menu favoritmu dan masukkan ke keranjang untuk membuat format pesanan WhatsApp otomatis.</p>
+        </div>
+        <p class="text-xs font-medium text-muted bg-cream px-3.5 py-2 rounded-xl border border-espresso/10">
+          *Harga merupakan tarif rencana fase MVP (cup 16 oz).
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="menuTabs" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filter Kategori Menu">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Menu Cards Grid -->
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAKET NONGKRONG (BUNDLING) ==================== -->
+  <section id="paket" class="py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-berry">Hemat Bareng Teman</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-espresso mt-1">Paket Nongkrong (Bundling)</h2>
+        <p class="text-sm sm:text-base text-muted mt-2">Kombinasi minuman dan snack pilihan agar nongkrong lebih hemat tanpa mengorbankan kenyamanan.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Paket Solo -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-berry/20 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-berry-tint text-berry text-xs font-bold">PAKET SOLO</span>
+              <span class="px-3 py-1 rounded-full bg-goldbrand-light text-espresso text-xs font-bold">Hemat s.d. Rp5.000</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-espresso">Paket Solo — <span class="text-berry">Rp25.000</span></h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Cocok untuk nugas atau santai sendiri. Terdiri dari <strong class="text-espresso">1 Minuman pilihan (kisaran Rp15.000–Rp18.000)</strong> + <strong class="text-espresso">1 Snack pilihan (Rp10.000–Rp12.000)</strong>.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-espresso/85">
+              <li class="flex items-center gap-2"><span class="text-tealbrand font-bold">✓</span> Contoh: Mango Cream (18K) + Roti Bakar (12K) = 30K → 25K</li>
+              <li class="flex items-center gap-2"><span class="text-tealbrand font-bold">✓</span> Tulis varian minuman &amp; snack pilihan di kolom catatan</li>
+            </ul>
+          </div>
+          <div class="mt-6" id="bundleBtn-paket-solo">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Paket Duo -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-tealbrand/25 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-tealbrand-light text-tealbrand text-xs font-bold">PAKET DUO</span>
+              <span class="px-3 py-1 rounded-full bg-goldbrand-light text-espresso text-xs font-bold">Hemat s.d. Rp4.000</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-espresso">Paket Duo — <span class="text-tealbrand">Rp38.000</span></h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Pas untuk nongkrong berdua atau diskusi tugas. Terdiri dari <strong class="text-espresso">2 Minuman pilihan</strong> + <strong class="text-espresso">1 Snack pilihan</strong> untuk dinikmati bersama.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-espresso/85">
+              <li class="flex items-center gap-2"><span class="text-tealbrand font-bold">✓</span> Contoh: 2× Strawberry Yakult (30K) + Roti Bakar (12K) = 42K → 38K</li>
+              <li class="flex items-center gap-2"><span class="text-tealbrand font-bold">✓</span> Tulis 2 varian minuman &amp; 1 snack di kolom catatan</li>
+            </ul>
+          </div>
+          <div class="mt-6" id="bundleBtn-paket-duo">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Catatan Transparan Bundling -->
+      <div class="mt-6 bg-goldbrand-light/70 border border-goldbrand/30 rounded-2xl p-4 text-xs sm:text-sm text-espresso flex items-start gap-3">
+        <span class="text-goldbrand font-bold text-base leading-none mt-0.5">ℹ</span>
+        <p>
+          <strong>Catatan Transparan:</strong> Untuk kombinasi menu ekonomis seperti <em>Lemon Tea (Rp10.000) + Cireng (Rp8.000) = Rp18.000</em>, pembelian secara satuan jauh lebih hemat dibandingkan memilih Paket Solo. Kami selalu menyarankan pilihan paling menguntungkan bagi pelanggan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FASILITAS & KONSEP RUANG ==================== -->
+  <section id="fasilitas" class="py-14 sm:py-16 bg-white border-y border-espresso/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-tealbrand">Konsep Ruang ±10 m × 6 m</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-espresso mt-1">Fasilitas Dasar yang Nyaman &amp; Fungsional</h2>
+        <p class="text-sm sm:text-base text-muted mt-2">Dirancang dengan prinsip kenyamanan nyata lebih penting daripada dekorasi mahal—pas untuk belajar, kerja kelompok, atau sekadar melepas penat.</p>
+      </div>
+
+      <!-- 6 Facility Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div class="bg-cream rounded-2xl p-5 border border-espresso/10">
+          <div class="w-11 h-11 rounded-xl bg-berry-tint text-berry flex items-center justify-center mb-3 font-bold">20</div>
+          <h3 class="font-bold text-base text-espresso">5 Meja Santai (20 Kursi)</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Area duduk lapang untuk berkumpul bersama teman sekolah, kampus, atau komunitas.</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-5 border border-espresso/10">
+          <div class="w-11 h-11 rounded-xl bg-tealbrand-light text-tealbrand flex items-center justify-center mb-3 font-bold">⚡</div>
+          <h3 class="font-bold text-base text-espresso">Meja Panjang Bercolokan (6 Kursi)</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Area khusus mengerjakan tugas laptop atau rapat kecil tanpa berebut stopkontak.</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-5 border border-espresso/10">
+          <div class="w-11 h-11 rounded-xl bg-goldbrand-light text-goldbrand flex items-center justify-center mb-3 font-bold">Wi-Fi</div>
+          <h3 class="font-bold text-base text-espresso">Wi-Fi Gratis</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Akses internet gratis untuk mendukung aktivitas belajar dan produktivitas pengunjung.</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-5 border border-espresso/10">
+          <div class="w-11 h-11 rounded-xl bg-berry-tint text-berry flex items-center justify-center mb-3 font-bold">📷</div>
+          <h3 class="font-bold text-base text-espresso">1 Spot Foto Signature</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Sudut visual rapi bernuansa Nongki Berry untuk dokumentasi bersama teman.</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-5 border border-espresso/10">
+          <div class="w-11 h-11 rounded-xl bg-tealbrand-light text-tealbrand flex items-center justify-center mb-3 font-bold">✓</div>
+          <h3 class="font-bold text-base text-espresso">Toilet Bersih</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Fasilitas toilet bersih (sewa bersama lokasi) agar pengunjung betah duduk lebih lama.</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-5 border border-espresso/10">
+          <div class="w-11 h-11 rounded-xl bg-goldbrand-light text-goldbrand flex items-center justify-center mb-3 font-bold">QR</div>
+          <h3 class="font-bold text-base text-espresso">Pembayaran QRIS &amp; Tunai</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Transaksi cepat di counter atau lewat pemesanan QR/WhatsApp tanpa ribet.</p>
+        </div>
+      </div>
+
+      <!-- 3 Langkah Alur Layanan (Cara Pesan) -->
+      <div id="cara-pesan" class="mt-12 pt-10 border-t border-espresso/10">
+        <h3 class="font-display font-bold text-xl sm:text-2xl text-espresso text-center mb-7">Cara Pesan &amp; Alur Layanan</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="relative bg-berry-tint/40 rounded-2xl p-5 border border-berry/15">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-berry text-white font-bold text-sm mb-3">1</span>
+            <h4 class="font-bold text-base text-espresso">Pilih Menu di Board / Web</h4>
+            <p class="text-xs sm:text-sm text-muted mt-1">Lihat katalog 12 minuman &amp; 5 snack di menu board atau langsung pilih lewat halaman web ini untuk dine-in maupun takeaway.</p>
+          </div>
+          <div class="relative bg-tealbrand-light/60 rounded-2xl p-5 border border-tealbrand/15">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-tealbrand text-white font-bold text-sm mb-3">2</span>
+            <h4 class="font-bold text-base text-espresso">Bayar QRIS/Tunai &amp; Diracik SOP</h4>
+            <p class="text-xs sm:text-sm text-muted mt-1">Konfirmasi pesanan, bayar via QRIS atau tunai, lalu barista meracik minumanmu sesuai SOP takaran tertulis.</p>
+          </div>
+          <div class="relative bg-goldbrand-light/60 rounded-2xl p-5 border border-goldbrand/25">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-goldbrand text-espresso font-bold text-sm mb-3">3</span>
+            <h4 class="font-bold text-base text-espresso">Nikmati &amp; Kumpulkan Poin</h4>
+            <p class="text-xs sm:text-sm text-muted mt-1">Ambil pesananmu, nikmati fasilitas Wi-Fi &amp; colokan, dan dapatkan stempel poin loyalty di setiap kunjungan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROGRAM LOYALITAS & RENCANA PROMO ==================== -->
+  <section id="loyalty" class="py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Interactive Loyalty Card Simulator -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-espresso/10 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-berry-tint text-berry text-xs font-bold">SIMULASI INTERAKTIF</span>
+              <span id="loyaltyCounter" class="text-sm font-bold text-tealbrand">0 / 10 Poin</span>
+            </div>
+            <h2 class="font-display font-bold text-2xl text-espresso">Kartu Poin Nongki Berry</h2>
+            <p class="text-sm text-muted mt-1">Klik lingkaran stempel di bawah ini untuk mencoba simulasi pengumpulan poin (10 poin = 1 Minuman Signature gratis).</p>
+
+            <!-- 10 Clickable Stamp Circles -->
+            <div id="stampGrid" class="grid grid-cols-5 gap-3 sm:gap-4 my-6">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Status Banner -->
+            <div id="loyaltyMessage" class="rounded-2xl p-4 bg-cream border border-espresso/10 text-sm text-espresso font-medium transition-all">
+              Klik lingkaran poin di atas untuk melihat progres kartu loyalitas.
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-espresso/10">
+            <span class="text-xs text-muted">*Pada fase MVP, kartu poin menggunakan kartu cetak manual di booth.</span>
+            <button
+              type="button"
+              id="resetLoyaltyBtn"
+              class="min-h-[44px] px-4 py-2 rounded-xl border border-espresso/15 text-xs font-bold text-espresso hover:bg-cream transition-colors"
+            >
+              Reset Simulasi
+            </button>
+          </div>
+        </div>
+
+        <!-- Rencana Promo Soft Opening -->
+        <div class="lg:col-span-5 bg-espresso text-cream rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-goldbrand text-espresso text-xs font-bold mb-4">RENCANA PELUNCURAN</span>
+            <h3 class="font-display font-bold text-2xl text-white leading-snug">Rencana Promo Soft Opening (3 Hari, Kuota Terbatas)</h3>
+            <p class="text-sm text-cream/80 mt-3 leading-relaxed">
+              Sebagai strategi pengenalan awal saat booth mulai beroperasi, Nongki Berry merencanakan promo pembukaan selama <strong>3 hari dengan kuota harian terbatas</strong> untuk mendorong kunjungan perdana tanpa merusak persepsi harga reguler.
+            </p>
+            <div class="mt-5 space-y-2.5 text-xs sm:text-sm text-cream/90">
+              <div class="flex items-start gap-2.5">
+                <span class="text-goldbrand font-bold">•</span>
+                <span>Berlaku untuk pengunjung pertama sesuai kuota harian yang diumumkan di Instagram/TikTok resmi.</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-goldbrand font-bold">•</span>
+                <span>Pengunjung langsung mendapatkan kartu poin loyalty untuk memulai progres 10 poin.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/15">
+            <p class="text-xs text-cream/70 italic">
+              Status jujur: Promo ini merupakan rencana peluncuran fase MVP dan belum aktif sebelum tanggal soft opening resmi diumumkan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOKASI, KONTAK & FOOTER ==================== -->
+  <footer class="bg-white border-t border-espresso/10 pt-12 pb-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-espresso/10">
+        <!-- Brand Info -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-berry flex items-center justify-center text-white font-bold text-sm">NB</div>
+            <span class="font-display font-bold text-lg text-espresso">Nongki Berry</span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed">
+            <em>"Tempat nongkrong nyaman tanpa bikin dompet menangis."</em><br />
+            Minuman kekinian harga terjangkau dengan SOP takaran konsisten dan fasilitas nongkrong fungsional.
+          </p>
+        </div>
+
+        <!-- Lokasi Placeholder -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-espresso mb-3">Lokasi Booth (Rencana)</h4>
+          <p class="text-sm text-muted leading-relaxed">
+            <strong class="text-espresso">[Area Target / Sekitar Kampus]</strong><br />
+            Dekat area pelajar, mahasiswa, &amp; kos-kosan.<br />
+            Jam Operasional Rencana: 26 hari/bulan (menyesuaikan survei lokasi).
+          </p>
+        </div>
+
+        <!-- Kontak Placeholder -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-espresso mb-3">Kontak &amp; Media Sosial</h4>
+          <ul class="space-y-2 text-sm text-muted">
+            <li><strong class="text-espresso">IG / TikTok:</strong> @mubarak_c_26 <span class="text-xs italic"></span></li>
+            <li><strong class="text-espresso">WA Bisnis:</strong> 085831271168<span class="text-xs italic"></span></li>
+            <li><strong class="text-espresso">Google Maps:</strong> belum saya tautin </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Academic Footer -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted text-center sm:text-left">
+        <p class="font-semibold text-espresso">
+          Nongki Berry — Prototype Landing Page MVP | Tugas Mandiri IT Entrepreneurship (Nabil Mubarak — Kelas 3F)
+        </p>
+        <p>Seluruh harga &amp; fitur merupakan rancangan prototype MVP.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DRAWER / MODAL KERANJANG & WHATSAPP ==================== -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <!-- Backdrop -->
+    <div id="cartBackdrop" class="fixed inset-0 bg-espresso/50 backdrop-blur-xs transition-opacity"></div>
+
+    <!-- Drawer Panel -->
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
+      <div class="w-screen max-w-md bg-cream shadow-2xl flex flex-col h-full border-l border-espresso/10">
+        <!-- Drawer Header -->
+        <div class="px-5 py-4 bg-white border-b border-espresso/10 flex items-center justify-between">
+          <div>
+            <h2 id="cartModalTitle" class="font-display font-bold text-lg text-espresso">Keranjang &amp; Order WA</h2>
+            <p class="text-xs text-muted">Generator format pesan untuk uji fungsional MVP</p>
+          </div>
+          <button
+            id="closeCartBtn"
+            type="button"
+            class="w-11 h-11 rounded-xl flex items-center justify-center text-espresso hover:bg-berry-tint/60 transition-colors"
+            aria-label="Tutup Keranjang"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Drawer Scrollable Body -->
+        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+          <!-- Cart Items List -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-muted">Daftar Pesanan</h3>
+              <button type="button" id="clearCartBtn" class="text-xs font-semibold text-berry hover:underline hidden">Kosongkan</button>
+            </div>
+            <div id="cartItemsContainer" class="space-y-2.5">
+              <!-- Rendered by JS -->
+            </div>
+            <div class="mt-3 pt-3 border-t border-espresso/10 flex items-center justify-between">
+              <span class="text-sm font-semibold text-muted">Estimasi Subtotal</span>
+              <span id="cartSubtotal" class="font-display font-extrabold text-lg text-berry">Rp0</span>
+            </div>
+          </div>
+
+          <!-- Order Form -->
+          <div class="bg-white rounded-2xl p-4 border border-espresso/10 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-tealbrand">Detail Pemesan</h3>
+
+            <div>
+              <label for="customerName" class="block text-xs font-semibold text-espresso mb-1">Nama Panggilan</label>
+              <input id="customerName" type="text" placeholder="Contoh: Raka" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-espresso/15 bg-cream/50 text-sm focus:outline-none focus:border-berry" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="serviceType" class="block text-xs font-semibold text-espresso mb-1">Tipe Layanan</label>
+                <select id="serviceType" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-espresso/15 bg-cream/50 text-sm focus:outline-none focus:border-berry">
+                  <option value="Dine-in">Dine-in</option>
+                  <option value="Takeaway">Takeaway</option>
+                </select>
+              </div>
+              <div>
+                <label for="paymentMethod" class="block text-xs font-semibold text-espresso mb-1">Pembayaran</label>
+                <select id="paymentMethod" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-espresso/15 bg-cream/50 text-sm focus:outline-none focus:border-berry">
+                  <option value="QRIS">QRIS</option>
+                  <option value="Tunai">Tunai</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="infoSource" class="block text-xs font-semibold text-espresso mb-1">Tahu Nongki Berry dari mana?</label>
+              <select id="infoSource" class="w-full min-h-[44px] px-3 py-2 rounded-xl border border-espresso/15 bg-cream/50 text-sm focus:outline-none focus:border-berry">
+                <option value="TikTok">TikTok</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Google Maps">Google Maps</option>
+                <option value="Teman">Teman</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="orderNotes" class="block text-xs font-semibold text-espresso mb-1">Catatan (opsional)</label>
+              <textarea id="orderNotes" rows="2" placeholder="Mis. less ice, less sugar, atau pilihan varian Paket Solo/Duo" class="w-full px-3.5 py-2 rounded-xl border border-espresso/15 bg-cream/50 text-sm focus:outline-none focus:border-berry"></textarea>
+            </div>
+          </div>
+
+          <!-- WhatsApp Message Preview -->
+          <div class="bg-tealbrand-light/60 rounded-2xl p-4 border border-tealbrand/20">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-tealbrand">Pratinjau Pesan WhatsApp</h3>
+              <span class="text-[11px] font-medium text-muted">Otomatis</span>
+            </div>
+            <pre id="waPreview" class="whitespace-pre-wrap font-sans text-xs text-espresso bg-white/80 rounded-xl p-3 border border-tealbrand/15 leading-relaxed"></pre>
+            <p class="text-[11px] text-muted mt-2 leading-snug">
+              *Nomor tujuan masih menggunakan placeholder (<code class="font-semibold">628XXXXXXXXXX</code>) dan siap diganti nomor WhatsApp bisnis aktif.
+            </p>
+          </div>
+        </div>
+
+        <!-- Drawer Footer Actions -->
+        <div class="px-5 py-4 bg-white border-t border-espresso/10 flex flex-col sm:flex-row gap-2.5">
+          <button
+            type="button"
+            id="copyOrderBtn"
+            class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl border border-espresso/20 text-espresso font-bold text-sm hover:bg-cream transition-colors"
+          >
+            Salin Format Pesanan
+          </button>
+          <a
+            id="sendWaLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-tealbrand text-white font-bold text-sm hover:bg-tealbrand-dark transition-colors text-center"
+          >
+            <span>Kirim ke WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Pengganti alert) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-espresso text-cream text-sm font-semibold shadow-xl border border-white/10">
+    Pesan tersalin!
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. Data Menu Resmi MVP Nongki Berry (12 Minuman + 5 Snack + 2 Paket)
+    const MENU_ITEMS = [
+      // Signature
+      { id: 'sig-1', name: 'Strawberry Yakult', category: 'Signature', price: 15000, hero: true, desc: 'Perpaduan sirup strawberry 30 ml, 1 botol Yakult, dan es batu sesuai SOP takaran.' },
+      { id: 'sig-2', name: 'Mango Cream', category: 'Signature', price: 18000, hero: false, desc: 'Puree mangga segar dengan susu cair dan lapisan whipped cream lembut.' },
+      { id: 'sig-3', name: 'Blue Ocean', category: 'Signature', price: 15000, hero: false, desc: 'Minuman segar berwarna biru cerah dengan sentuhan citrus ringan.' },
+
+      // Fresh Drink
+      { id: 'fr-1', name: 'Lychee Tea', category: 'Fresh Drink', price: 12000, hero: false, desc: 'Teh seduh dingin dipadukan rasa leci yang manis segar.' },
+      { id: 'fr-2', name: 'Lemon Tea', category: 'Fresh Drink', price: 10000, hero: false, desc: 'Teh seduh dingin 150 ml dengan perasan/sirup lemon dan gula cair.' },
+      { id: 'fr-3', name: 'Peach Tea', category: 'Fresh Drink', price: 12000, hero: false, desc: 'Teh dingin beraroma buah persik yang ringan untuk teman nongkrong.' },
+
+      // Milk-based
+      { id: 'mk-1', name: 'Chocolate', category: 'Milk-based', price: 15000, hero: false, desc: 'Cokelat bubuk 25 g dengan susu cair 120 ml, pas bagi penyuka non-kopi.' },
+      { id: 'mk-2', name: 'Matcha', category: 'Milk-based', price: 17000, hero: false, desc: 'Perpaduan matcha dan susu cair yang creamy dengan rasa teh hijau seimbang.' },
+      { id: 'mk-3', name: 'Taro', category: 'Milk-based', price: 15000, hero: false, desc: 'Minuman susu rasa talas manis lembut dengan warna ungu khas.' },
+
+      // Coffee
+      { id: 'cf-1', name: 'Es Kopi Susu', category: 'Coffee', price: 15000, hero: false, desc: 'Kopi seduh manual/konsentrat 40 ml, susu cair 100 ml, dan sirup gula aren.' },
+      { id: 'cf-2', name: 'Americano', category: 'Coffee', price: 13000, hero: false, desc: 'Kopi hitam dingin ringan tanpa susu, cocok untuk fokus mengerjakan tugas.' },
+      { id: 'cf-3', name: 'Cafe Latte', category: 'Coffee', price: 17000, hero: false, desc: 'Kombinasi kopi dan susu cair lebih dominan dengan karakter lembut.' },
+
+      // Snack Pendamping
+      { id: 'sn-1', name: 'Kentang Goreng', category: 'Snack', price: 10000, hero: false, desc: 'Kentang goreng renyah disajikan hangat untuk camilan sendiri atau berdua.' },
+      { id: 'sn-2', name: 'Roti Bakar', category: 'Snack', price: 12000, hero: false, desc: 'Roti bakar hangat dengan pilihan topping manis untuk teman minum kopi/teh.' },
+      { id: 'sn-3', name: 'Tahu Crispy', category: 'Snack', price: 8000, hero: false, desc: 'Potongan tahu goreng renyah gurih dengan harga paling ekonomis.' },
+      { id: 'sn-4', name: 'Pisang Goreng', category: 'Snack', price: 10000, hero: false, desc: 'Pisang goreng hangat klasik yang pas menemani sore santai.' },
+      { id: 'sn-5', name: 'Cireng', category: 'Snack', price: 8000, hero: false, desc: 'Cireng renyah di luar dan kenyal di dalam, camilan ringan ramah kantong.' },
+    ];
+
+    const BUNDLE_ITEMS = [
+      { id: 'paket-solo', name: 'Paket Solo (1 Minuman + 1 Snack)', category: 'Paket', price: 25000 },
+      { id: 'paket-duo', name: 'Paket Duo (2 Minuman + 1 Snack)', category: 'Paket', price: 38000 },
+    ];
+
+    const ALL_PRODUCTS = [...MENU_ITEMS, ...BUNDLE_ITEMS];
+    const CATEGORIES = ['Semua', 'Signature', 'Fresh Drink', 'Milk-based', 'Coffee', 'Snack'];
+
+    // State Aplikasi
+    let activeCategory = 'Semua';
+    let cart = {}; // { productId: qty }
+    let loyaltyStamps = 0;
+    const WA_PLACEHOLDER_NUMBER = '628XXXXXXXXXX';
+
+    // Helper Format Rupiah
+    function formatRupiah(num) {
+      return 'Rp' + Number(num).toLocaleString('id-ID');
+    }
+
+    // Toast Notification
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // Render Category Tabs
+    function renderTabs() {
+      const container = document.getElementById('menuTabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="setCategory('${cat}')"
+            class="min-h-[44px] px-4 py-2 rounded-full text-sm font-bold transition-all ${
+              isActive
+                ? 'bg-berry text-white shadow-sm'
+                : 'bg-cream text-espresso border border-espresso/15 hover:border-berry hover:text-berry'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderTabs();
+      renderMenuGrid();
+    }
+
+    // Render Menu Cards
+    function renderMenuGrid() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = activeCategory === 'Semua'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter((item) => item.category === activeCategory);
+
+      grid.innerHTML = filtered.map((item) => {
+        const qty = cart[item.id] || 0;
+        const catColor =
+          item.category === 'Signature' ? 'bg-berry-tint text-berry' :
+          item.category === 'Fresh Drink' ? 'bg-tealbrand-light text-tealbrand' :
+          item.category === 'Snack' ? 'bg-goldbrand-light text-espresso' :
+          'bg-cream text-espresso border border-espresso/10';
+
+        const actionHtml = qty === 0
+          ? `<button type="button" onclick="addToCart('${item.id}')" class="min-h-[44px] px-4 py-2 rounded-xl bg-berry text-white font-bold text-sm hover:bg-berry-dark active:scale-[0.98] transition-all">+ Tambah</button>`
+          : `<div class="inline-flex items-center gap-2 bg-berry-tint/70 rounded-xl p-1 border border-berry/20">
+               <button type="button" onclick="updateQty('${item.id}', -1)" class="w-9 h-9 rounded-lg bg-white text-berry font-bold text-base hover:bg-berry hover:text-white transition-colors" aria-label="Kurangi jumlah">−</button>
+               <span class="min-w-[24px] text-center font-bold text-sm text-espresso">${qty}</span>
+               <button type="button" onclick="updateQty('${item.id}', 1)" class="w-9 h-9 rounded-lg bg-berry text-white font-bold text-base hover:bg-berry-dark transition-colors" aria-label="Tambah jumlah">+</button>
+             </div>`;
+
+        return `
+          <article class="bg-cream/60 rounded-2xl p-5 border ${item.hero ? 'border-berry/40 ring-1 ring-berry/15' : 'border-espresso/10'} flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${catColor}">${item.category}</span>
+                ${item.hero ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-goldbrand text-espresso">★ Hero Product</span>' : ''}
+              </div>
+              <h3 class="font-display font-bold text-lg text-espresso">${item.name}</h3>
+              <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">${item.desc}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-espresso/10 flex items-center justify-between gap-3">
+              <span class="font-display font-extrabold text-lg text-berry">${formatRupiah(item.price)}</span>
+              ${actionHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Render Bundle Buttons
+    function renderBundleButtons() {
+      BUNDLE_ITEMS.forEach((b) => {
+        const el = document.getElementById(`bundleBtn-${b.id}`);
+        if (!el) return;
+        const qty = cart[b.id] || 0;
+        const isSolo = b.id === 'paket-solo';
+        const btnBg = isSolo ? 'bg-berry hover:bg-berry-dark' : 'bg-tealbrand hover:bg-tealbrand-dark';
+
+        if (qty === 0) {
+          el.innerHTML = `
+            <button type="button" onclick="addToCart('${b.id}')" class="w-full min-h-[46px] px-5 py-2.5 rounded-2xl ${btnBg} text-white font-bold text-sm transition-all">
+              + Tambah ${isSolo ? 'Paket Solo' : 'Paket Duo'}
+            </button>
+          `;
+        } else {
+          el.innerHTML = `
+            <div class="flex items-center justify-between bg-cream rounded-2xl p-2 border border-espresso/15">
+              <span class="text-xs font-bold text-espresso pl-2">Di keranjang:</span>
+              <div class="inline-flex items-center gap-2">
+                <button type="button" onclick="updateQty('${b.id}', -1)" class="w-10 h-10 rounded-xl bg-white border border-espresso/15 text-espresso font-bold hover:bg-berry-tint">−</button>
+                <span class="min-w-[26px] text-center font-bold text-sm">${qty}</span>
+                <button type="button" onclick="updateQty('${b.id}', 1)" class="w-10 h-10 rounded-xl ${btnBg} text-white font-bold">+</button>
+              </div>
+            </div>
+          `;
+        }
+      });
+    }
+
+    // Cart Operations
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      const item = ALL_PRODUCTS.find((p) => p.id === id);
+      syncUI();
+      if (item) showToast(`${item.name} ditambahkan ke keranjang`);
+    }
+
+    function updateQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) delete cart[id];
+      syncUI();
+    }
+
+    function removeFromCart(id) {
+      delete cart[id];
+      syncUI();
+    }
+
+    function clearCart() {
+      cart = {};
+      syncUI();
+      showToast('Keranjang dikosongkan');
+    }
+
+    // Render Cart Drawer & WhatsApp Preview
+    function renderCartDrawer() {
+      const container = document.getElementById('cartItemsContainer');
+      const clearBtn = document.getElementById('clearCartBtn');
+      const badge = document.getElementById('cartBadge');
+      const subtotalEl = document.getElementById('cartSubtotal');
+
+      const entries = Object.entries(cart);
+      const totalItems = entries.reduce((sum, [, qty]) => sum + qty, 0);
+      badge.textContent = totalItems;
+
+      let subtotal = 0;
+
+      if (entries.length === 0) {
+        clearBtn.classList.add('hidden');
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 border border-dashed border-espresso/20 text-center">
+            <p class="text-sm font-semibold text-espresso">Keranjang masih kosong</p>
+            <p class="text-xs text-muted mt-1">Pilih minuman, snack, atau paket terlebih dahulu.</p>
+          </div>
+        `;
+      } else {
+        clearBtn.classList.remove('hidden');
+        container.innerHTML = entries.map(([id, qty]) => {
+          const product = ALL_PRODUCTS.find((p) => p.id === id);
+          if (!product) return '';
+          const lineTotal = product.price * qty;
+          subtotal += lineTotal;
+          return `
+            <div class="bg-white rounded-2xl p-3.5 border border-espresso/10 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-espresso truncate">${product.name}</p>
+                <p class="text-xs text-muted">${formatRupiah(product.price)} × ${qty} = <strong class="text-berry">${formatRupiah(lineTotal)}</strong></p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="updateQty('${id}', -1)" class="w-8 h-8 rounded-lg bg-cream text-espresso font-bold hover:bg-berry-tint" aria-label="Kurangi">−</button>
+                <span class="w-5 text-center text-xs font-bold">${qty}</span>
+                <button type="button" onclick="updateQty('${id}', 1)" class="w-8 h-8 rounded-lg bg-berry text-white font-bold hover:bg-berry-dark" aria-label="Tambah">+</button>
+                <button type="button" onclick="removeFromCart('${id}')" class="w-8 h-8 rounded-lg text-muted hover:text-berry" aria-label="Hapus item">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      subtotalEl.textContent = formatRupiah(subtotal);
+      updateWhatsAppPreview(entries, subtotal);
+    }
+
+    function updateWhatsAppPreview(entries, subtotal) {
+      const name = document.getElementById('customerName').value.trim() || '[Nama Panggilan]';
+      const service = document.getElementById('serviceType').value;
+      const payment = document.getElementById('paymentMethod').value;
+      const source = document.getElementById('infoSource').value;
+      const notes = document.getElementById('orderNotes').value.trim() || '-';
+
+      let itemsText = '- (Belum ada item dipilih)';
+      if (entries.length > 0) {
+        itemsText = entries.map(([id, qty]) => {
+          const p = ALL_PRODUCTS.find((x) => x.id === id);
+          return `- ${p.name} (${qty}x) = ${formatRupiah(p.price * qty)}`;
+        }).join('\n');
+      }
+
+      const message =
+`Halo Nongki Berry! Saya ingin pesan (Uji MVP):
+
+*Nama:* ${name}
+*Layanan:* ${service}
+*Pembayaran:* ${payment}
+*Sumber Info:* ${source}
+
+*Daftar Pesanan:*
+${itemsText}
+
+*Estimasi Total:* ${formatRupiah(subtotal)}
+*Catatan:* ${notes}
+
+Terima kasih!`;
+
+      document.getElementById('waPreview').textContent = message;
+      const waUrl = `https://wa.me/${WA_PLACEHOLDER_NUMBER}?text=${encodeURIComponent(message)}`;
+      document.getElementById('sendWaLink').setAttribute('href', waUrl);
+    }
+
+    // Copy Order Format (execCommand fallback for iframe compatibility)
+    function copyOrderText() {
+      const text = document.getElementById('waPreview').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Format pesanan berhasil disalin!');
+      } catch (err) {
+        showToast('Gagal menyalin, silakan salin manual dari kotak pratinjau.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Loyalty Card Interactive Simulation
+    function renderLoyalty() {
+      const grid = document.getElementById('stampGrid');
+      const counter = document.getElementById('loyaltyCounter');
+      const msg = document.getElementById('loyaltyMessage');
+
+      counter.textContent = `${loyaltyStamps} / 10 Poin`;
+
+      let html = '';
+      for (let i = 1; i <= 10; i++) {
+        const filled = i <= loyaltyStamps;
+        html += `
+          <button
+            type="button"
+            onclick="setLoyalty(${i})"
+            class="aspect-square min-h-[44px] rounded-full border-2 flex flex-col items-center justify-center font-bold text-xs sm:text-sm transition-all ${
+              filled
+                ? 'bg-berry border-berry text-white shadow-sm scale-[1.03]'
+                : 'bg-cream border-dashed border-berry/40 text-muted hover:border-berry hover:text-berry'
+            }"
+            aria-label="Stempel poin ke-${i}"
+          >
+            <span>${filled ? '★' : i}</span>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+
+      if (loyaltyStamps === 10) {
+        msg.className = 'rounded-2xl p-4 bg-goldbrand-light border border-goldbrand text-sm text-espresso font-bold transition-all';
+        msg.textContent = '🎉 Selamat! Klaim 1 Minuman Signature Gratis (Strawberry Yakult / Mango Cream / Blue Ocean).';
+      } else if (loyaltyStamps > 0) {
+        msg.className = 'rounded-2xl p-4 bg-tealbrand-light border border-tealbrand/25 text-sm text-espresso font-medium transition-all';
+        msg.textContent = `Progres ${loyaltyStamps}/10 poin — kurang ${10 - loyaltyStamps} poin lagi untuk mendapatkan 1 Minuman Signature gratis.`;
+      } else {
+        msg.className = 'rounded-2xl p-4 bg-cream border border-espresso/10 text-sm text-espresso font-medium transition-all';
+        msg.textContent = 'Klik lingkaran poin di atas untuk melihat progres kartu loyalitas.';
+      }
+    }
+
+    function setLoyalty(index) {
+      loyaltyStamps = (index === loyaltyStamps) ? index - 1 : index;
+      renderLoyalty();
+    }
+
+    // Modal Open/Close
+    function openCartModal() {
+      document.getElementById('cartModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      renderCartDrawer();
+    }
+
+    function closeCartModal() {
+      document.getElementById('cartModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function syncUI() {
+      renderMenuGrid();
+      renderBundleButtons();
+      renderCartDrawer();
+    }
+
+    // Event Listeners
+    document.getElementById('openCartBtn').addEventListener('click', openCartModal);
+    document.getElementById('heroOrderWaBtn').addEventListener('click', openCartModal);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCartModal);
+    document.getElementById('cartBackdrop').addEventListener('click', closeCartModal);
+    document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+    document.getElementById('copyOrderBtn').addEventListener('click', copyOrderText);
+    document.getElementById('resetLoyaltyBtn').addEventListener('click', () => {
+      loyaltyStamps = 0;
+      renderLoyalty();
+    });
+
+    // Live update WA preview when form changes
+    ['customerName', 'serviceType', 'paymentMethod', 'infoSource', 'orderNotes'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => renderCartDrawer());
+      document.getElementById(id).addEventListener('change', () => renderCartDrawer());
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Initialize Page
+    renderTabs();
+    syncUI();
+    renderLoyalty();
+  </script>
+</body>
+</html>
